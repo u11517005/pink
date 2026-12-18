@@ -631,25 +631,17 @@
 
 
           <a class="card project-card-link"
-             href="https://u11517005.github.io/cat-typing-adventure/"
-             target="_blank"
-             rel="noopener noreferrer">
-
+             href="#personal-project"
+             onclick="showProjectPage(event)">
             <div class="project-number">
               02 / PERSONAL PROJECT
             </div>
-
             <h3>
-              迷路的小貓：Forest Typing Adventure
+              個人專案
             </h3>
-
             <p>
-              結合英文鍵盤、單字與句子練習的冒險闖關遊戲。
-              陪伴迷路的小貓探索森林，透過遊戲練習英文打字。
+              展示具有獨立主題、設計理念及完整製作過程的專案。
             </p>
-            <br>
-            <span class="button">進入遊戲 →</span>
-
           </a>
 
 
@@ -764,6 +756,41 @@
     </section>
 
 
+
+    <!-- Personal Project Detail -->
+    <section id="personal-project" class="detail-page">
+      <div class="container">
+        <div class="detail-content">
+          <a class="back-button" href="#projects" onclick="backToProjects(event)">
+            ← 返回作品集
+          </a>
+
+          <div class="detail-label">PERSONAL PROJECTS</div>
+          <h2>個人專案</h2>
+          <p>
+            這裡整理具有獨立主題、設計理念及完整製作過程的作品。
+            未來會持續新增不同類型的個人專案。
+          </p>
+
+          <h3>專案成果</h3>
+          <div class="projects" style="margin-top: 20px;">
+            <a class="card project-card-link"
+               href="https://u11517005.github.io/cat-typing-adventure/"
+               target="_blank"
+               rel="noopener noreferrer">
+              <div class="project-number">PROJECT 01 · EDUCATIONAL GAME</div>
+              <h3>迷路的小貓：Forest Typing Adventure</h3>
+              <p>
+                以童話森林為背景，結合鍵盤認識、英文單字與句子練習的冒險打字遊戲。
+                陪伴迷路的小貓探索森林，在闖關過程中練習英文打字。
+              </p>
+              <br>
+              <span class="button">進入遊戲 →</span>
+            </a>
+          </div>
+        </div>
+      </div>
+    </section>
 
     <!-- Digital Technology Assignment Detail -->
     <section id="digital-tech" class="detail-page">
@@ -894,6 +921,20 @@
 
 
   <script>
+    function showProjectPage(event) {
+      event.preventDefault();
+
+      document.querySelectorAll("main > section").forEach(section => {
+        section.style.display = "none";
+      });
+
+      document.querySelector("#personal-project").classList.add("active");
+      document.querySelector("#personal-project").style.display = "block";
+
+      window.scrollTo({ top: 0, behavior: "smooth" });
+      history.pushState(null, "", "#personal-project");
+    }
+
     function showDetailPage(event) {
       event.preventDefault();
 
@@ -914,6 +955,8 @@
 
       document.querySelector("#digital-tech").classList.remove("active");
       document.querySelector("#digital-tech").style.display = "none";
+      document.querySelector("#personal-project").classList.remove("active");
+      document.querySelector("#personal-project").style.display = "none";
 
       document.querySelectorAll("main > section").forEach(section => {
         section.style.display = "";
@@ -923,30 +966,30 @@
       history.pushState(null, "", "#projects");
     }
 
-    window.addEventListener("popstate", function () {
-      if (window.location.hash === "#digital-tech") {
-        document.querySelectorAll("main > section").forEach(section => {
-          section.style.display = "none";
-        });
-        document.querySelector("#digital-tech").classList.add("active");
-        document.querySelector("#digital-tech").style.display = "block";
-      } else {
-        document.querySelector("#digital-tech").classList.remove("active");
-        document.querySelector("#digital-tech").style.display = "none";
+    function showPageFromHash() {
+      const hash = window.location.hash;
+      const detailId = hash === "#digital-tech" ? "digital-tech"
+                     : hash === "#personal-project" ? "personal-project"
+                     : null;
 
-        document.querySelectorAll("main > section").forEach(section => {
-          section.style.display = "";
-        });
-      }
-    });
-
-    if (window.location.hash === "#digital-tech") {
       document.querySelectorAll("main > section").forEach(section => {
-        section.style.display = "none";
+        section.style.display = detailId ? "none" : "";
       });
-      document.querySelector("#digital-tech").classList.add("active");
-      document.querySelector("#digital-tech").style.display = "block";
+
+      document.querySelectorAll(".detail-page").forEach(page => {
+        page.classList.remove("active");
+        page.style.display = "none";
+      });
+
+      if (detailId) {
+        const page = document.querySelector("#" + detailId);
+        page.classList.add("active");
+        page.style.display = "block";
+      }
     }
+
+    window.addEventListener("popstate", showPageFromHash);
+    showPageFromHash();
   </script>
 
 </body>
